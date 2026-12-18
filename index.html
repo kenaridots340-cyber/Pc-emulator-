@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="PC Emulator — browser-based x86 emulation project">
+  <title>PC Emulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PC Emulator home"><span class="brand-mark">PC</span><span>PC Emulator</span></a>
+    <span class="status"><i></i> Browser front end</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">WEB-BASED X86 LAB</p>
+      <h1>Your virtual PC workspace</h1>
+      <p class="subhead">Choose an operating-system profile, provide installation media you are allowed to use, and launch it when a compatible emulation engine is configured.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="screen-wrap">
+        <div class="screen-head"><span>VIRTUAL DISPLAY</span><span id="screenState">ENGINE NOT CONNECTED</span></div>
+        <div class="screen" role="status" aria-live="polite">
+          <div class="boot-logo">PC<span>_</span></div>
+          <h2 id="screenTitle">Ready for configuration</h2>
+          <p id="screenMessage">Select a guest profile and attach a compatible disk image. This starter interface does not boot an operating system yet.</p>
+          <div class="screen-actions">
+            <button id="startBtn" class="primary" disabled>Start virtual PC</button>
+            <button id="stopBtn" class="secondary" disabled>Stop</button>
+          </div>
+        </div>
+        <div class="screen-foot"><span>Display: Auto</span><span>Input: Browser</span><span>Runtime: Not installed</span></div>
+      </div>
+
+      <aside class="controls">
+        <h2>Machine setup</h2>
+        <label for="family">Operating-system family</label>
+        <select id="family">
+          <option value="windows">Windows</option>
+          <option value="linux">Linux (Bazzite excluded)</option>
+          <option value="macos">macOS / experimental Hackintosh</option>
+        </select>
+
+        <label for="profile">Guest profile</label>
+        <select id="profile"></select>
+
+        <div class="spec-grid">
+          <div><span>Architecture</span><strong id="architecture">x86 / x86-64</strong></div>
+          <div><span>Engine</span><strong>Not configured</strong></div>
+        </div>
+
+        <label for="imageFile">Installation image (ISO / disk)</label>
+        <input id="imageFile" type="file" accept=".iso,.img,.bin,.qcow2,.img.gz">
+        <p id="fileInfo" class="hint">No file selected. Your image stays in your browser; it is not uploaded.</p>
+
+        <label for="ram">Memory allocation (planned setting)</label>
+        <select id="ram">
+          <option>512 MB</option><option selected>1 GB</option><option>2 GB</option><option>4 GB</option><option>8 GB</option>
+        </select>
+
+        <div class="notice"><strong>Compatibility & licensing</strong><p>Profiles are a wishlist, not a guarantee of boot support. Use lawful installation media and comply with each operating system's licence. macOS support is subject to Apple's licence and compatible hardware requirements.</p></div>
+      </aside>
+    </section>
+
+    <section class="catalog">
+      <div class="section-heading"><div><p class="eyebrow">GUEST LIBRARY</p><h2>Planned OS coverage</h2></div><span class="catalog-note">Profile list only — not boot validation</span></div>
+      <div id="profileCards" class="cards"></div>
+    </section>
+  </main>
+  <footer>PC Emulator · Open development project · No OS images included</footer>
+  <script src="app.js"></script>
+</body>
+</html>
